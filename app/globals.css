@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-atmosphere                    : #190910;
+  --color-collection-navigation-surface : #f8f5ef;
+  --color-construction                  : #3b0f1a;
+  --color-construction-deep             : #250a12;
+  --color-construction-muted            : rgba(255, 253, 248, 0.68);
+  --color-editorial-cream               : #f7f3e8;
+  --color-editorial-ink                 : #11100f;
+  --color-editorial-line                : rgba(17, 16, 15, 0.12);
+  --color-editorial-orange              : #ff761e;
+  --color-editorial-panel               : #f5f5f2;
+  --color-editorial-paper               : #fff;
+  --color-focus                         : #8f2334;
+  --color-footer-cloud-ink              : #fffaf2;
+  --color-footer-ink                    : #130f11;
+  --color-footer-surface                : #f9eee5;
+  --color-hairline                      : rgba(23, 18, 22, 0.1);
+  --color-ink                           : #171216;
+  --color-ink-secondary                 : #625b5d;
+  --color-navigation-surface            : rgba(248, 245, 239, 0.94);
+  --color-navy                          : #304357;
+  --color-oxblood                       : #711b29;
+  --color-shell                         : #f8f5ef;
+  --color-shell-raised                  : #fffdf8;
+  --color-stage                         : #ece5db;
+  --color-warm-accent                   : #d95535;
+  --ease-cart-morph                     : cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-dropdown                       : cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-panel                          : cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-text-swap                      : ease-in-out;
+  --font-pixel                          : var(--font-abstract-pixel), var(--font-sf-rounded), sans-serif;
+  --font-rounded                        : var(--font-sf-rounded), system-ui, sans-serif;
+}
+
+:root {
+  --cart-morph-delay       : 290ms;
+  --cart-morph-duration    : 820ms;
+  --cart-morph-ease        : cubic-bezier(0.16, 1, 0.3, 1);
+  --dropdown-close-dur     : 150ms;
+  --dropdown-closing-scale : 0.99;
+  --dropdown-ease          : cubic-bezier(0.22, 1, 0.36, 1);
+  --dropdown-open-dur      : 250ms;
+  --dropdown-pre-scale     : 0.97;
+  --icon-swap-dur          : 200ms;
+  --panel-blur             : 2px;
+  --panel-close-dur        : 350ms;
+  --panel-ease             : cubic-bezier(0.22, 1, 0.36, 1);
+  --panel-open-dur         : 400ms;
+  --panel-translate-y      : 100px;
+  --text-swap-blur         : 2px;
+  --text-swap-dur          : 150ms;
+  --text-swap-ease         : ease-in-out;
+  --text-swap-translate-y  : 4px;
+}
+
+@layer base {
+  * {
+    box-sizing : border-box;
+  }
+
+  html {
+    @apply scroll-smooth bg-atmosphere;
+  }
+
+  body {
+    @apply m-0 min-w-80 overflow-x-hidden bg-atmosphere font-rounded text-ink;
+
+    text-rendering : optimizeLegibility;
+  }
+
+  button,
+  a {
+    color                       : inherit;
+    font                        : inherit;
+    -webkit-tap-highlight-color : transparent;
+    touch-action                : manipulation;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-focus;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay           : 0ms !important;
+    animation-duration        : 0.01ms !important;
+    animation-iteration-count : 1 !important;
+    scroll-behavior           : auto !important;
+    transition-duration       : 0.01ms !important;
+  }
+}
